@@ -1,0 +1,9 @@
+{
+  "version": "2.0.0",
+  "trained_at": "2026-12-23T17:12:28+00:00",
+  "training_data": "FakeNewsNet headlines (PolitiFact, GossipCop)",
+  "headlines": 21588,
+  "fake_share": 0.2407,
+  "scikit_learn": "1.10.0",
+  "sha256": "4f583984b1f69e1205ab5734b9580fdcb97bef4f864528c2a04ae60a80592da8"
+}

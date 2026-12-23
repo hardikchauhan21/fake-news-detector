@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fake News Detector</title>
+<style>
+  :root { color-scheme: light dark; --bg:#f7f7f5; --card:#fff; --ink:#1c1c1a; --mute:#66645e; --line:#dddbd4; --fake:#b3402a; --real:#2f6b57; --accent:#2b4c7e; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#171716; --card:#21211f; --ink:#ecebe6; --mute:#a3a199; --line:#3a3935; --fake:#e58a74; --real:#7fc0a6; --accent:#8fb2e6; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 system-ui, sans-serif; }
+  main { max-width:680px; margin:0 auto; padding:48px 20px; }
+  h1 { font-size:1.6rem; margin:0 0 4px; }
+  p { margin:0 0 20px; color:var(--mute); }
+  form, section { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:20px; margin-bottom:16px; }
+  label { display:block; font-weight:600; margin-bottom:8px; }
+  textarea { width:100%; min-height:84px; padding:10px; font:inherit; color:inherit; background:var(--bg); border:1px solid var(--line); border-radius:6px; resize:vertical; }
+  button { margin-top:12px; padding:9px 18px; font:inherit; font-weight:600; border:0; border-radius:6px; background:var(--accent); color:var(--card); cursor:pointer; }
+  button:disabled { opacity:.6; cursor:wait; }
+  :focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+  h2 { font-size:1.25rem; margin:0 0 4px; }
+  h3 { font-size:.95rem; margin:16px 0 8px; }
+  .row { display:grid; grid-template-columns:minmax(0,9rem) 1fr; gap:12px; align-items:center; font-size:.92rem; margin:4px 0; }
+  .row span { overflow-wrap:anywhere; }
+  .track { position:relative; height:12px; background:var(--bg); }
+  .track::before { content:""; position:absolute; left:50%; top:-2px; bottom:-2px; border-left:1px solid var(--line); }
+  .track i { position:absolute; top:0; bottom:0; }
+  small { color:var(--mute); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Fake News Detector</h1>
+  <p>Paste a headline to see whether its wording resembles headlines that fact-checkers rated fake.</p>
+  <form id="form">
+    <label for="headline">Headline</label>
+    <textarea id="headline" maxlength="500" required></textarea>
+    <button id="go">Check headline</button>
+  </form>
+  <section id="result" aria-live="polite" hidden></section>
+  <small>This tool looks at wording only. It cannot tell you whether a claim is true.</small>
+</main>
+<script>
+const names = { likely_fake: "Reads like a fake", likely_real: "Reads like real news", uncertain: "Not sure" };
+const box = document.getElementById("result"), go = document.getElementById("go");
+const el = (tag, text) => { const n = document.createElement(tag); if (text) n.textContent = text; return n; };
+document.getElementById("form").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  go.disabled = true; box.hidden = false; box.replaceChildren(el("p", "Checking…"));
+  try {
+    const res = await fetch("/v1/predict", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ headline: document.getElementById("headline").value }) });
+    if (!res.ok) throw new Error(res.status === 422 ? "Enter a headline of 1 to 500 characters." : `The server returned error ${res.status}.`);
+    const d = await res.json();
+    box.replaceChildren(el("h2", names[d.label]), el("small", `Estimated chance of being fake: ${Math.round(d.fake_probability * 100)}%`));
+    d.warnings.forEach(w => box.append(el("p", w)));
+    if (d.explanation.length) {
+      box.append(el("h3", "Words that mattered most"));
+      const max = Math.max(...d.explanation.map(x => Math.abs(x.effect)));
+      d.explanation.forEach(x => {
+        const row = el("div"), track = el("div"), bar = el("i"), width = Math.abs(x.effect) / max * 50, fake = x.effect > 0;
+        row.className = "row"; track.className = "track";
+        bar.style.cssText = `width:${width}%;left:${fake ? 50 : 50 - width}%;background:var(--${fake ? "fake" : "real"})`;
+        track.title = `${fake ? "Towards fake" : "Towards real"}: ${Math.abs(x.effect).toFixed(2)}`;
+        track.append(bar); row.append(el("span", x.term), track); box.append(row);
+      });
+      box.append(el("small", "Bars to the right push towards fake, bars to the left towards real."));
+    }
+  } catch (err) { box.replaceChildren(el("p", err instanceof TypeError ? "Cannot reach the server." : err.message)); }
+  finally { go.disabled = false; }
+});
+</script>
+</body>
+</html>

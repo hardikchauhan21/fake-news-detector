@@ -1,0 +1,287 @@
+{
+  "isot_audit": {
+    "articles": 44898,
+    "after_deduplication": 38368,
+    "contains_(Reuters)": {
+      "real": 0.9921,
+      "fake": 0.0004
+    },
+    "one_word_rule_accuracy": 0.996,
+    "original_random_split": {
+      "n": 8980,
+      "fake_share": 0.5229,
+      "majority_baseline": 0.5229,
+      "accuracy": 0.993,
+      "balanced_accuracy": 0.9931,
+      "f1_fake": 0.9933,
+      "roc_auc": 0.9997,
+      "brier": 0.0099,
+      "calibration_error": 0.0435
+    },
+    "deduplicated_and_cleaned_random_split": {
+      "n": 7674,
+      "fake_share": 0.4547,
+      "majority_baseline": 0.5453,
+      "accuracy": 0.9827,
+      "balanced_accuracy": 0.9823,
+      "f1_fake": 0.9809,
+      "roc_auc": 0.9984,
+      "brier": 0.018,
+      "calibration_error": 0.0494
+    }
+  },
+  "isot_headline_model": {
+    "on_isot_random_folds": {
+      "n": 38715,
+      "fake_share": 0.4622,
+      "majority_baseline": 0.5378,
+      "accuracy": 0.9429,
+      "balanced_accuracy": 0.9423,
+      "f1_fake": 0.938,
+      "roc_auc": 0.986,
+      "brier": 0.0425,
+      "calibration_error": 0.0058
+    },
+    "transfer": {
+      "all": {
+        "n": 21588,
+        "fake_share": 0.2407,
+        "majority_baseline": 0.7593,
+        "accuracy": 0.3575,
+        "balanced_accuracy": 0.4888,
+        "f1_fake": 0.3573,
+        "roc_auc": 0.4733,
+        "brier": 0.5339,
+        "calibration_error": 0.527
+      },
+      "gossipcop": {
+        "n": 20608,
+        "fake_share": 0.2315,
+        "majority_baseline": 0.7685,
+        "accuracy": 0.3457,
+        "balanced_accuracy": 0.4829,
+        "f1_fake": 0.3432,
+        "roc_auc": 0.4591,
+        "brier": 0.5447,
+        "calibration_error": 0.5393
+      },
+      "politifact": {
+        "n": 980,
+        "fake_share": 0.4337,
+        "majority_baseline": 0.5663,
+        "accuracy": 0.6051,
+        "balanced_accuracy": 0.6257,
+        "f1_fake": 0.6318,
+        "roc_auc": 0.7144,
+        "brier": 0.3064,
+        "calibration_error": 0.2696
+      }
+    }
+  },
+  "fakenewsnet_transfer": {
+    "gossipcop_to_politifact": {
+      "n": 980,
+      "fake_share": 0.4337,
+      "majority_baseline": 0.5663,
+      "accuracy": 0.5918,
+      "balanced_accuracy": 0.536,
+      "f1_fake": 0.1968,
+      "roc_auc": 0.5992,
+      "brier": 0.3032,
+      "calibration_error": 0.2501
+    },
+    "politifact_to_gossipcop": {
+      "n": 20608,
+      "fake_share": 0.2315,
+      "majority_baseline": 0.7685,
+      "accuracy": 0.4614,
+      "balanced_accuracy": 0.5075,
+      "f1_fake": 0.3378,
+      "roc_auc": 0.51,
+      "brier": 0.3442,
+      "calibration_error": 0.3459
+    }
+  },
+  "fakenewsnet_publishers": 2269,
+  "publisher_only_baseline_random_folds": {
+    "all": {
+      "n": 21260,
+      "fake_share": 0.2322,
+      "majority_baseline": 0.7678,
+      "accuracy": 0.8383,
+      "balanced_accuracy": 0.6855,
+      "f1_fake": 0.5348,
+      "roc_auc": 0.7987,
+      "brier": 0.1265,
+      "calibration_error": 0.0156
+    },
+    "gossipcop": {
+      "n": 20339,
+      "fake_share": 0.222,
+      "majority_baseline": 0.778,
+      "accuracy": 0.8464,
+      "balanced_accuracy": 0.6912,
+      "f1_fake": 0.5436,
+      "roc_auc": 0.7947,
+      "brier": 0.1217,
+      "calibration_error": 0.0159
+    },
+    "politifact": {
+      "n": 921,
+      "fake_share": 0.4571,
+      "majority_baseline": 0.5429,
+      "accuracy": 0.6602,
+      "balanced_accuracy": 0.6296,
+      "f1_fake": 0.4236,
+      "roc_auc": 0.8299,
+      "brier": 0.2314,
+      "calibration_error": 0.2175
+    }
+  },
+  "random_folds": {
+    "all": {
+      "n": 21260,
+      "fake_share": 0.2322,
+      "majority_baseline": 0.7678,
+      "accuracy": 0.8455,
+      "balanced_accuracy": 0.728,
+      "f1_fake": 0.6046,
+      "roc_auc": 0.8668,
+      "brier": 0.1126,
+      "calibration_error": 0.0106
+    },
+    "gossipcop": {
+      "n": 20339,
+      "fake_share": 0.222,
+      "majority_baseline": 0.778,
+      "accuracy": 0.8539,
+      "balanced_accuracy": 0.7369,
+      "f1_fake": 0.6153,
+      "roc_auc": 0.8714,
+      "brier": 0.1073,
+      "calibration_error": 0.0136
+    },
+    "politifact": {
+      "n": 921,
+      "fake_share": 0.4571,
+      "majority_baseline": 0.5429,
+      "accuracy": 0.6612,
+      "balanced_accuracy": 0.6341,
+      "f1_fake": 0.4621,
+      "roc_auc": 0.7894,
+      "brier": 0.2291,
+      "calibration_error": 0.186
+    }
+  },
+  "publisher_held_out": {
+    "all": {
+      "n": 21260,
+      "fake_share": 0.2322,
+      "majority_baseline": 0.7678,
+      "accuracy": 0.8405,
+      "balanced_accuracy": 0.7176,
+      "f1_fake": 0.5869,
+      "roc_auc": 0.858,
+      "brier": 0.1164,
+      "calibration_error": 0.0091,
+      "roc_auc_95ci": [
+        0.8418,
+        0.8741
+      ]
+    },
+    "gossipcop": {
+      "n": 20339,
+      "fake_share": 0.222,
+      "majority_baseline": 0.778,
+      "accuracy": 0.8488,
+      "balanced_accuracy": 0.7254,
+      "f1_fake": 0.5964,
+      "roc_auc": 0.8625,
+      "brier": 0.1113,
+      "calibration_error": 0.0105
+    },
+    "politifact": {
+      "n": 921,
+      "fake_share": 0.4571,
+      "majority_baseline": 0.5429,
+      "accuracy": 0.658,
+      "balanced_accuracy": 0.6315,
+      "f1_fake": 0.4634,
+      "roc_auc": 0.7776,
+      "brier": 0.2305,
+      "calibration_error": 0.1799
+    }
+  },
+  "publisher_held_out_with_isot_added": {
+    "all": {
+      "n": 21260,
+      "fake_share": 0.2322,
+      "majority_baseline": 0.7678,
+      "accuracy": 0.8079,
+      "balanced_accuracy": 0.6365,
+      "f1_fake": 0.4335,
+      "roc_auc": 0.7977,
+      "brier": 0.1375,
+      "calibration_error": 0.0107
+    },
+    "gossipcop": {
+      "n": 20339,
+      "fake_share": 0.222,
+      "majority_baseline": 0.778,
+      "accuracy": 0.813,
+      "balanced_accuracy": 0.6299,
+      "f1_fake": 0.4166,
+      "roc_auc": 0.7953,
+      "brier": 0.1346,
+      "calibration_error": 0.0104
+    },
+    "politifact": {
+      "n": 921,
+      "fake_share": 0.4571,
+      "majority_baseline": 0.5429,
+      "accuracy": 0.6971,
+      "balanced_accuracy": 0.6803,
+      "f1_fake": 0.5939,
+      "roc_auc": 0.7714,
+      "brier": 0.201,
+      "calibration_error": 0.0907
+    }
+  },
+  "abstention_publisher_held_out": [
+    {
+      "threshold": 0.5,
+      "answered": 1.0,
+      "accuracy_when_answered": 0.8405,
+      "precision_likely_fake": 0.736,
+      "recall_likely_fake": 0.488
+    },
+    {
+      "threshold": 0.6,
+      "answered": 0.9198,
+      "accuracy_when_answered": 0.8654,
+      "precision_likely_fake": 0.7863,
+      "recall_likely_fake": 0.4017
+    },
+    {
+      "threshold": 0.7,
+      "answered": 0.8276,
+      "accuracy_when_answered": 0.8901,
+      "precision_likely_fake": 0.8285,
+      "recall_likely_fake": 0.3171
+    },
+    {
+      "threshold": 0.8,
+      "answered": 0.6975,
+      "accuracy_when_answered": 0.9169,
+      "precision_likely_fake": 0.8639,
+      "recall_likely_fake": 0.2263
+    },
+    {
+      "threshold": 0.9,
+      "answered": 0.459,
+      "accuracy_when_answered": 0.9512,
+      "precision_likely_fake": 0.8927,
+      "recall_likely_fake": 0.128
+    }
+  ]
+}
