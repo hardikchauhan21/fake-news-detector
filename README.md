@@ -176,3 +176,12 @@ For the explanation, the app leaves out one word at a time and shows how much th
 | `tests/` | 64 tests on synthetic data, no download needed |
 | `docs/INTERVIEW_GUIDE.md` | How to explain the project |
 | `legacy/` | The first version, kept for comparison |
+
+## Sources
+
+This repository contains my code and the trained models. The work it builds on:
+
+- **Fact checks.** `models/archive.jsonl.gz` holds claims, ratings and links from the [Data Commons fact-check feed](https://datacommons.org/factcheck/download) (CC BY-NC 4.0, so non-commercial use only). The fact checks belong to their publishers, and every answer links to the original page.
+- **Tweets for the search.** [CheckThat! 2022, task 2A](https://gitlab.com/checkthat_lab/clef2022-checkthat-lab/clef2022-checkthat-lab). Not included here.
+- **Headlines.** [ISOT](https://www.kaggle.com/datasets/clmentbisaillon/fake-and-real-news-dataset) and [FakeNewsNet](https://github.com/KaiDMML/FakeNewsNet). Not included here.
+- **Language models I fine-tuned or converted.** [distilroberta-base](https://huggingface.co/distilbert/distilroberta-base) (Apache 2.0), [bge-small-en-v1.5](https://huggingface.co/BAAI/bge-small-en-v1.5) (MIT) and [ms-marco-MiniLM-L6-v2](https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2) (Apache 2.0).
