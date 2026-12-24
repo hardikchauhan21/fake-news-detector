@@ -185,3 +185,7 @@ This repository contains my code and the trained models. The work it builds on:
 - **Tweets for the search.** [CheckThat! 2022, task 2A](https://gitlab.com/checkthat_lab/clef2022-checkthat-lab/clef2022-checkthat-lab). Not included here.
 - **Headlines.** [ISOT](https://www.kaggle.com/datasets/clmentbisaillon/fake-and-real-news-dataset) and [FakeNewsNet](https://github.com/KaiDMML/FakeNewsNet). Not included here.
 - **Language models I fine-tuned or converted.** [distilroberta-base](https://huggingface.co/distilbert/distilroberta-base) (Apache 2.0), [bge-small-en-v1.5](https://huggingface.co/BAAI/bge-small-en-v1.5) (MIT) and [ms-marco-MiniLM-L6-v2](https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2) (Apache 2.0).
+
+## License
+
+The code is under the [MIT license](LICENSE). The fact-check archive keeps its own terms (CC BY-NC 4.0). The trained models in `models/` learned from third-party data, so use them for research and learning only.
