@@ -4,7 +4,7 @@ Scores a news headline by how much its wording resembles headlines that fact-che
 
 The first version of this project reported 99% accuracy. This version shows why that number was misleading, replaces the model, and measures it on news outlets it has never seen.
 
-![Performance falls from 1.00 in the original test to 0.46 on GossipCop headlines; the new model reaches 0.86 on unseen publishers](docs/results.png)
+![Performance falls from 1.00 in the original test to 0.46 on GossipCop headlines; version 3 reaches 0.88 on unseen publishers](docs/results.png)
 
 ## What went wrong with 99%
 
@@ -21,27 +21,50 @@ The Kaggle dataset (ISOT) takes every real article from Reuters and every fake o
 
 Cleaning the text did not fix it. The model had learned how Reuters writes, not what fake news looks like.
 
-## Results of the new model
+## Results
 
 Trained on 21,588 fact-checked headlines from [FakeNewsNet](https://github.com/KaiDMML/FakeNewsNet). Tested with 5-fold cross-validation in which **no publisher appears in both training and test**, on the 21,260 headlines whose publisher is known (2,269 publishers).
 
-| | New model | Always answer "real" |
-| --- | --- | --- |
-| ROC-AUC | **0.858** (95% interval 0.842 to 0.874) | 0.500 |
-| Accuracy | 84.1% | 76.8% |
-| Balanced accuracy | 71.8% | 50.0% |
-| Calibration error | 0.009 | |
+| | Always "real" | Version 2: word counts | Version 3: word counts + language model |
+| --- | --- | --- | --- |
+| ROC-AUC, all headlines | 0.500 | 0.858 | **0.880** (95% interval 0.863 to 0.894) |
+| Accuracy, all headlines | 76.8% | 84.1% | **85.6%** |
+| ROC-AUC, political headlines | 0.500 | 0.778 | **0.894** |
+| Accuracy, political headlines | 54.3% | 65.8% | **79.2%** |
+| Share of fakes it catches, at 0.7 | 0% | 32% | **40%** |
+| How often "likely fake" is right, at 0.7 | | 83% | **85%** |
 
-With the "uncertain" option at the default threshold of 0.7, it answers 83% of headlines and is right on 89% of those. When it says "likely fake" it is right 83% of the time, but it catches only 32% of all fakes. That trade-off is deliberate: a false accusation costs more than an "uncertain".
+It answers 85% of headlines, says "uncertain" for the rest, and is right on 90% of its answers. It still misses 60% of fakes. That trade-off is deliberate: a false accusation costs more than an "uncertain".
 
-All numbers come from [`reports/metrics.json`](reports/metrics.json), which `fakenews evaluate` writes.
+### What changed in version 3
+
+Version 2 had two weak spots: politics, and people's names. I fine-tuned a small language model (DistilRoBERTa) with one change for each.
+
+- **Politics.** Political headlines are 4% of the data, so training draws them four times as often.
+- **Names.** Half of the training headlines get their celebrity names swapped for other names, so the model can't learn that a person means "fake".
+
+The language model alone does not beat word counts on all headlines (0.850 against 0.858), but the two make different mistakes. Averaging them beats both.
+
+**The name test.** I swapped the names in 15,244 headlines and counted how often the answer flipped. A fair model would not care who is in the story.
+
+| | Answers that flip |
+| --- | --- |
+| Word counts | 16.3% |
+| Language model | **6.7%** |
+| Both, as served | 12.3% |
+| Both, with names hidden from word counts | **5.0%** |
+
+Hiding names from the word counts nearly removes the bias, but ROC-AUC drops from 0.880 to 0.856. The names do carry signal; the question is whether it is fair to use it. I serve the more accurate version because it only ranks headlines for a human to check. For anything that judges people, I would serve the last one.
+
+Storing the language model in 8 bits costs 0.004 ROC-AUC on held-out publishers (0.870 against 0.874).
+
+All numbers come from [`reports/metrics.json`](reports/metrics.json) and [`reports/neural.json`](reports/neural.json).
 
 ## Limits
 
 - It judges wording, not truth. A calmly written lie can pass.
-- 95% of the training headlines are celebrity news. On the political (PolitiFact) headlines accuracy is only 66% and probabilities are poorly calibrated.
-- It doesn't transfer between topics: trained on GossipCop alone, it scores 0.60 ROC-AUC on PolitiFact.
-- Names such as "Kanye" carry weight because gossip sites write about the same people, so a true story about them can look suspicious.
+- 96% of the test headlines are celebrity news. Political headlines are better than before but still weaker, and their probabilities are off by about 11 points on average.
+- Changing only the names still flips 1 in 8 answers.
 - The headlines are in English and mostly from before 2019.
 
 See the [model card](docs/MODEL_CARD.md) for intended use.
@@ -69,6 +92,14 @@ pip install -e ".[dev]"
 fakenews download && fakenews evaluate && fakenews train
 ```
 
+The language model needs PyTorch and the `distilroberta-base` files (`config.json`, `vocab.json`, `merges.txt`, `pytorch_model.bin`) in a folder:
+
+```bash
+pip install -e ".[train]"
+python scripts/train_neural.py test --base DIR    # 35 minutes on 4 CPU cores
+python scripts/train_neural.py final --base DIR   # 8 minutes; exports the 8-bit model
+```
+
 ![The web page, showing a verdict and the words behind it](docs/screenshot.png)
 
 ## API
@@ -83,15 +114,20 @@ fakenews download && fakenews evaluate && fakenews train
 ## How it is built
 
 ```
-headline ─► remove source clues ─► TF-IDF (1-2 words) ─► logistic regression ─► calibration ─► threshold ─► label + words
+headline ─► remove source clues ─┬─► TF-IDF + logistic regression ─┬─► average ─► calibration ─► threshold ─► label
+                                 └─► DistilRoBERTa (8-bit ONNX) ───┘
 ```
+
+For the explanation, the app leaves out one word at a time and shows how much the score changes. Serving needs no PyTorch.
 
 | Path | Purpose |
 | --- | --- |
 | `src/fakenews/data.py` | Loading, source-clue removal, de-duplication, publisher from URL |
-| `src/fakenews/model.py` | Model, calibration, abstention, explanations, hash-checked loading |
+| `src/fakenews/model.py` | Word-count model, calibration, abstention, hash-checked loading |
+| `src/fakenews/neural.py`, `names.py` | Training the language model, and finding and swapping names |
+| `src/fakenews/combined.py` | The served model: both models averaged |
 | `src/fakenews/evaluate.py` | The dataset audit and every evaluation protocol |
 | `src/fakenews/service.py` | FastAPI service |
-| `tests/` | 34 tests on synthetic data, no download needed |
+| `tests/` | 43 tests on synthetic data, no download needed |
 | `docs/INTERVIEW_GUIDE.md` | How to explain the project |
 | `legacy/` | The first version, kept for comparison |

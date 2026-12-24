@@ -1,0 +1,13 @@
+{
+  "base_model": "distilroberta-base",
+  "slope": 0.5842581039859291,
+  "intercept": -0.8124454042439908,
+  "combined": {
+    "slope": 1.2424065907518091,
+    "intercept": 0.33043439254035073
+  },
+  "sha256": {
+    "headline.int8.onnx": "ac4d8fa797fdd2b416e3ca59c6a60f98542fc72fb68a06dc9c4cf4f80cd04233",
+    "tokenizer.json": "ff36a0050c49d6dec657973b36ba8625e4386e08f571e31756861a4d2dc5ff60"
+  }
+}

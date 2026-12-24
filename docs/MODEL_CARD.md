@@ -1,6 +1,6 @@
 # Model card
 
-**Model:** TF-IDF (words and word pairs) with logistic regression and Platt calibration. Version 2.0.0.
+**Model:** the average of two models, with Platt calibration. One is TF-IDF (words and word pairs) with logistic regression. The other is DistilRoBERTa, fine-tuned and stored as 8-bit ONNX. Version 3.0.0.
 
 **Intended use:** teaching, demos, and ranking headlines for a human fact-checker to read first.
 
@@ -12,16 +12,18 @@
 
 | Subset | Headlines | Accuracy | Balanced accuracy | ROC-AUC | Calibration error |
 | --- | --- | --- | --- | --- | --- |
-| All | 21,260 | 84.1% | 71.8% | 0.858 | 0.009 |
-| GossipCop | 20,339 | 84.9% | 72.5% | 0.863 | 0.011 |
-| PolitiFact | 921 | 65.8% | 63.2% | 0.778 | 0.180 |
+| All | 21,260 | 85.6% | 75.0% | 0.880 | 0.007 |
+| GossipCop | 20,339 | 85.9% | 74.8% | 0.878 | 0.008 |
+| PolitiFact | 921 | 79.2% | 77.7% | 0.894 | 0.108 |
+
+The calibration for each headline was fitted on other publishers.
 
 **Known risks**
 
 - Probabilities assume about 24% of headlines are fake. Where fakes are rarer, "likely fake" will be wrong more often.
-- Names of celebrities who attract gossip push the score towards fake.
+- Names matter more than they should. Swapping the people in a headline for others flips 12.3% of answers.
 - Someone who knows the model can avoid the words it looks for.
 
-**Decision not to use ISOT:** adding its headlines to training lowered ROC-AUC on unseen publishers from 0.858 to 0.798.
+**Decision not to use ISOT:** adding its headlines to the word-count model lowered ROC-AUC on unseen publishers from 0.858 to 0.798.
 
-**Security:** the model file is a joblib pickle, which can run code when opened. The loader refuses a file whose SHA-256 differs from `models/manifest.json`. This catches corruption or a swapped file, not an attacker who can change both.
+**Security:** the model file is a joblib pickle, which can run code when opened. The loader refuses a file whose SHA-256 differs from `models/manifest.json`, or `models/neural.json` for the language model. This catches corruption or a swapped file, not an attacker who can change both.

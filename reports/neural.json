@@ -1,0 +1,640 @@
+{
+  "word_counts": {
+    "all": {
+      "n": 21260,
+      "fake_share": 0.2322,
+      "majority_baseline": 0.7678,
+      "accuracy": 0.8405,
+      "balanced_accuracy": 0.7176,
+      "f1_fake": 0.5869,
+      "roc_auc": 0.858,
+      "brier": 0.1164,
+      "calibration_error": 0.0091,
+      "abstention": [
+        {
+          "threshold": 0.5,
+          "answered": 1.0,
+          "accuracy_when_answered": 0.8405,
+          "precision_likely_fake": 0.736,
+          "recall_likely_fake": 0.488
+        },
+        {
+          "threshold": 0.6,
+          "answered": 0.9198,
+          "accuracy_when_answered": 0.8654,
+          "precision_likely_fake": 0.7863,
+          "recall_likely_fake": 0.4017
+        },
+        {
+          "threshold": 0.7,
+          "answered": 0.8276,
+          "accuracy_when_answered": 0.8901,
+          "precision_likely_fake": 0.8285,
+          "recall_likely_fake": 0.3171
+        },
+        {
+          "threshold": 0.8,
+          "answered": 0.6975,
+          "accuracy_when_answered": 0.9169,
+          "precision_likely_fake": 0.8639,
+          "recall_likely_fake": 0.2263
+        },
+        {
+          "threshold": 0.9,
+          "answered": 0.459,
+          "accuracy_when_answered": 0.9512,
+          "precision_likely_fake": 0.8927,
+          "recall_likely_fake": 0.128
+        }
+      ],
+      "roc_auc_95ci": [
+        0.8418,
+        0.8741
+      ]
+    },
+    "gossipcop": {
+      "n": 20339,
+      "fake_share": 0.222,
+      "majority_baseline": 0.778,
+      "accuracy": 0.8488,
+      "balanced_accuracy": 0.7254,
+      "f1_fake": 0.5964,
+      "roc_auc": 0.8625,
+      "brier": 0.1113,
+      "calibration_error": 0.0105,
+      "abstention": [
+        {
+          "threshold": 0.5,
+          "answered": 1.0,
+          "accuracy_when_answered": 0.8488,
+          "precision_likely_fake": 0.7316,
+          "recall_likely_fake": 0.5034
+        },
+        {
+          "threshold": 0.6,
+          "answered": 0.9211,
+          "accuracy_when_answered": 0.8737,
+          "precision_likely_fake": 0.7832,
+          "recall_likely_fake": 0.4168
+        },
+        {
+          "threshold": 0.7,
+          "answered": 0.8314,
+          "accuracy_when_answered": 0.8979,
+          "precision_likely_fake": 0.826,
+          "recall_likely_fake": 0.3322
+        },
+        {
+          "threshold": 0.8,
+          "answered": 0.7031,
+          "accuracy_when_answered": 0.9231,
+          "precision_likely_fake": 0.8629,
+          "recall_likely_fake": 0.2383
+        },
+        {
+          "threshold": 0.9,
+          "answered": 0.4682,
+          "accuracy_when_answered": 0.9538,
+          "precision_likely_fake": 0.8911,
+          "recall_likely_fake": 0.136
+        }
+      ]
+    },
+    "politifact": {
+      "n": 921,
+      "fake_share": 0.4571,
+      "majority_baseline": 0.5429,
+      "accuracy": 0.658,
+      "balanced_accuracy": 0.6315,
+      "f1_fake": 0.4634,
+      "roc_auc": 0.7776,
+      "brier": 0.2305,
+      "calibration_error": 0.1799,
+      "abstention": [
+        {
+          "threshold": 0.5,
+          "answered": 1.0,
+          "accuracy_when_answered": 0.658,
+          "precision_likely_fake": 0.8193,
+          "recall_likely_fake": 0.323
+        },
+        {
+          "threshold": 0.6,
+          "answered": 0.8925,
+          "accuracy_when_answered": 0.6764,
+          "precision_likely_fake": 0.8487,
+          "recall_likely_fake": 0.2399
+        },
+        {
+          "threshold": 0.7,
+          "answered": 0.7427,
+          "accuracy_when_answered": 0.6974,
+          "precision_likely_fake": 0.8904,
+          "recall_likely_fake": 0.1544
+        },
+        {
+          "threshold": 0.8,
+          "answered": 0.5733,
+          "accuracy_when_answered": 0.7481,
+          "precision_likely_fake": 0.8913,
+          "recall_likely_fake": 0.0974
+        },
+        {
+          "threshold": 0.9,
+          "answered": 0.2573,
+          "accuracy_when_answered": 0.8481,
+          "precision_likely_fake": 0.9474,
+          "recall_likely_fake": 0.0428
+        }
+      ]
+    },
+    "name_swap": {
+      "headlines_with_names": 15244,
+      "answers_changed": 0.1626,
+      "mean_change": 0.1489,
+      "roc_auc_before": 0.8623,
+      "roc_auc_after": 0.7366
+    }
+  },
+  "language_model": {
+    "all": {
+      "n": 21260,
+      "fake_share": 0.2322,
+      "majority_baseline": 0.7678,
+      "accuracy": 0.8415,
+      "balanced_accuracy": 0.7115,
+      "f1_fake": 0.5786,
+      "roc_auc": 0.8501,
+      "brier": 0.1161,
+      "calibration_error": 0.012,
+      "abstention": [
+        {
+          "threshold": 0.5,
+          "answered": 1.0,
+          "accuracy_when_answered": 0.8415,
+          "precision_likely_fake": 0.7557,
+          "recall_likely_fake": 0.4688
+        },
+        {
+          "threshold": 0.6,
+          "answered": 0.9323,
+          "accuracy_when_answered": 0.8633,
+          "precision_likely_fake": 0.8034,
+          "recall_likely_fake": 0.3983
+        },
+        {
+          "threshold": 0.7,
+          "answered": 0.8505,
+          "accuracy_when_answered": 0.8875,
+          "precision_likely_fake": 0.8519,
+          "recall_likely_fake": 0.3239
+        },
+        {
+          "threshold": 0.8,
+          "answered": 0.7329,
+          "accuracy_when_answered": 0.9119,
+          "precision_likely_fake": 0.8894,
+          "recall_likely_fake": 0.2378
+        },
+        {
+          "threshold": 0.9,
+          "answered": 0.4787,
+          "accuracy_when_answered": 0.9435,
+          "precision_likely_fake": 0.9652,
+          "recall_likely_fake": 0.0731
+        }
+      ],
+      "roc_auc_95ci": [
+        0.8312,
+        0.8683
+      ]
+    },
+    "gossipcop": {
+      "n": 20339,
+      "fake_share": 0.222,
+      "majority_baseline": 0.778,
+      "accuracy": 0.843,
+      "balanced_accuracy": 0.7026,
+      "f1_fake": 0.5599,
+      "roc_auc": 0.8453,
+      "brier": 0.1151,
+      "calibration_error": 0.0099,
+      "abstention": [
+        {
+          "threshold": 0.5,
+          "answered": 1.0,
+          "accuracy_when_answered": 0.843,
+          "precision_likely_fake": 0.7408,
+          "recall_likely_fake": 0.4501
+        },
+        {
+          "threshold": 0.6,
+          "answered": 0.9318,
+          "accuracy_when_answered": 0.865,
+          "precision_likely_fake": 0.7908,
+          "recall_likely_fake": 0.3767
+        },
+        {
+          "threshold": 0.7,
+          "answered": 0.8494,
+          "accuracy_when_answered": 0.8894,
+          "precision_likely_fake": 0.8387,
+          "recall_likely_fake": 0.2994
+        },
+        {
+          "threshold": 0.8,
+          "answered": 0.7316,
+          "accuracy_when_answered": 0.9134,
+          "precision_likely_fake": 0.8753,
+          "recall_likely_fake": 0.2115
+        },
+        {
+          "threshold": 0.9,
+          "answered": 0.4779,
+          "accuracy_when_answered": 0.9442,
+          "precision_likely_fake": 0.9551,
+          "recall_likely_fake": 0.0518
+        }
+      ]
+    },
+    "politifact": {
+      "n": 921,
+      "fake_share": 0.4571,
+      "majority_baseline": 0.5429,
+      "accuracy": 0.8089,
+      "balanced_accuracy": 0.7979,
+      "f1_fake": 0.7622,
+      "roc_auc": 0.9013,
+      "brier": 0.138,
+      "calibration_error": 0.0879,
+      "abstention": [
+        {
+          "threshold": 0.5,
+          "answered": 1.0,
+          "accuracy_when_answered": 0.8089,
+          "precision_likely_fake": 0.884,
+          "recall_likely_fake": 0.6698
+        },
+        {
+          "threshold": 0.6,
+          "answered": 0.9435,
+          "accuracy_when_answered": 0.8262,
+          "precision_likely_fake": 0.8953,
+          "recall_likely_fake": 0.6295
+        },
+        {
+          "threshold": 0.7,
+          "answered": 0.8751,
+          "accuracy_when_answered": 0.8474,
+          "precision_likely_fake": 0.9321,
+          "recall_likely_fake": 0.5867
+        },
+        {
+          "threshold": 0.8,
+          "answered": 0.7622,
+          "accuracy_when_answered": 0.8818,
+          "precision_likely_fake": 0.9563,
+          "recall_likely_fake": 0.5202
+        },
+        {
+          "threshold": 0.9,
+          "answered": 0.4962,
+          "accuracy_when_answered": 0.9278,
+          "precision_likely_fake": 0.9845,
+          "recall_likely_fake": 0.3017
+        }
+      ]
+    },
+    "name_swap": {
+      "headlines_with_names": 15244,
+      "answers_changed": 0.0673,
+      "mean_change": 0.0664,
+      "roc_auc_before": 0.8493,
+      "roc_auc_after": 0.795
+    }
+  },
+  "combined": {
+    "all": {
+      "n": 21260,
+      "fake_share": 0.2322,
+      "majority_baseline": 0.7678,
+      "accuracy": 0.8562,
+      "balanced_accuracy": 0.7503,
+      "f1_fake": 0.6408,
+      "roc_auc": 0.8796,
+      "brier": 0.1058,
+      "calibration_error": 0.0074,
+      "abstention": [
+        {
+          "threshold": 0.5,
+          "answered": 1.0,
+          "accuracy_when_answered": 0.8562,
+          "precision_likely_fake": 0.7628,
+          "recall_likely_fake": 0.5525
+        },
+        {
+          "threshold": 0.6,
+          "answered": 0.9314,
+          "accuracy_when_answered": 0.8785,
+          "precision_likely_fake": 0.8069,
+          "recall_likely_fake": 0.4765
+        },
+        {
+          "threshold": 0.7,
+          "answered": 0.853,
+          "accuracy_when_answered": 0.9001,
+          "precision_likely_fake": 0.8474,
+          "recall_likely_fake": 0.4017
+        },
+        {
+          "threshold": 0.8,
+          "answered": 0.7372,
+          "accuracy_when_answered": 0.9263,
+          "precision_likely_fake": 0.89,
+          "recall_likely_fake": 0.3049
+        },
+        {
+          "threshold": 0.9,
+          "answered": 0.5254,
+          "accuracy_when_answered": 0.954,
+          "precision_likely_fake": 0.9244,
+          "recall_likely_fake": 0.1686
+        }
+      ],
+      "roc_auc_95ci": [
+        0.8632,
+        0.8942
+      ]
+    },
+    "gossipcop": {
+      "n": 20339,
+      "fake_share": 0.222,
+      "majority_baseline": 0.778,
+      "accuracy": 0.8591,
+      "balanced_accuracy": 0.7475,
+      "f1_fake": 0.6328,
+      "roc_auc": 0.8777,
+      "brier": 0.1039,
+      "calibration_error": 0.0075,
+      "abstention": [
+        {
+          "threshold": 0.5,
+          "answered": 1.0,
+          "accuracy_when_answered": 0.8591,
+          "precision_likely_fake": 0.7509,
+          "recall_likely_fake": 0.5468
+        },
+        {
+          "threshold": 0.6,
+          "answered": 0.9323,
+          "accuracy_when_answered": 0.8814,
+          "precision_likely_fake": 0.7969,
+          "recall_likely_fake": 0.4709
+        },
+        {
+          "threshold": 0.7,
+          "answered": 0.8549,
+          "accuracy_when_answered": 0.9028,
+          "precision_likely_fake": 0.8391,
+          "recall_likely_fake": 0.3962
+        },
+        {
+          "threshold": 0.8,
+          "answered": 0.7409,
+          "accuracy_when_answered": 0.9278,
+          "precision_likely_fake": 0.8825,
+          "recall_likely_fake": 0.301
+        },
+        {
+          "threshold": 0.9,
+          "answered": 0.5309,
+          "accuracy_when_answered": 0.955,
+          "precision_likely_fake": 0.9181,
+          "recall_likely_fake": 0.1688
+        }
+      ]
+    },
+    "politifact": {
+      "n": 921,
+      "fake_share": 0.4571,
+      "majority_baseline": 0.5429,
+      "accuracy": 0.7915,
+      "balanced_accuracy": 0.7774,
+      "f1_fake": 0.7288,
+      "roc_auc": 0.8941,
+      "brier": 0.1482,
+      "calibration_error": 0.1077,
+      "abstention": [
+        {
+          "threshold": 0.5,
+          "answered": 1.0,
+          "accuracy_when_answered": 0.7915,
+          "precision_likely_fake": 0.899,
+          "recall_likely_fake": 0.6128
+        },
+        {
+          "threshold": 0.6,
+          "answered": 0.911,
+          "accuracy_when_answered": 0.8117,
+          "precision_likely_fake": 0.915,
+          "recall_likely_fake": 0.5368
+        },
+        {
+          "threshold": 0.7,
+          "answered": 0.8111,
+          "accuracy_when_answered": 0.838,
+          "precision_likely_fake": 0.9327,
+          "recall_likely_fake": 0.4608
+        },
+        {
+          "threshold": 0.8,
+          "answered": 0.6547,
+          "accuracy_when_answered": 0.8889,
+          "precision_likely_fake": 0.9669,
+          "recall_likely_fake": 0.3468
+        },
+        {
+          "threshold": 0.9,
+          "answered": 0.4061,
+          "accuracy_when_answered": 0.9251,
+          "precision_likely_fake": 1.0,
+          "recall_likely_fake": 0.1663
+        }
+      ]
+    },
+    "name_swap": {
+      "headlines_with_names": 15244,
+      "answers_changed": 0.1233,
+      "mean_change": 0.1163,
+      "roc_auc_before": 0.8817,
+      "roc_auc_after": 0.8019
+    }
+  },
+  "combined_with_names_hidden_from_word_counts": {
+    "all": {
+      "n": 21260,
+      "fake_share": 0.2322,
+      "majority_baseline": 0.7678,
+      "accuracy": 0.8383,
+      "balanced_accuracy": 0.7204,
+      "f1_fake": 0.5896,
+      "roc_auc": 0.8564,
+      "brier": 0.1157,
+      "calibration_error": 0.0106,
+      "abstention": [
+        {
+          "threshold": 0.5,
+          "answered": 1.0,
+          "accuracy_when_answered": 0.8383,
+          "precision_likely_fake": 0.7179,
+          "recall_likely_fake": 0.5002
+        },
+        {
+          "threshold": 0.6,
+          "answered": 0.9213,
+          "accuracy_when_answered": 0.8649,
+          "precision_likely_fake": 0.7762,
+          "recall_likely_fake": 0.423
+        },
+        {
+          "threshold": 0.7,
+          "answered": 0.8296,
+          "accuracy_when_answered": 0.893,
+          "precision_likely_fake": 0.8436,
+          "recall_likely_fake": 0.3355
+        },
+        {
+          "threshold": 0.8,
+          "answered": 0.6987,
+          "accuracy_when_answered": 0.921,
+          "precision_likely_fake": 0.8917,
+          "recall_likely_fake": 0.2269
+        },
+        {
+          "threshold": 0.9,
+          "answered": 0.4678,
+          "accuracy_when_answered": 0.9473,
+          "precision_likely_fake": 0.9289,
+          "recall_likely_fake": 0.0926
+        }
+      ],
+      "roc_auc_95ci": [
+        0.8376,
+        0.8742
+      ]
+    },
+    "gossipcop": {
+      "n": 20339,
+      "fake_share": 0.222,
+      "majority_baseline": 0.778,
+      "accuracy": 0.8405,
+      "balanced_accuracy": 0.7149,
+      "f1_fake": 0.5765,
+      "roc_auc": 0.8523,
+      "brier": 0.1145,
+      "calibration_error": 0.0093,
+      "abstention": [
+        {
+          "threshold": 0.5,
+          "answered": 1.0,
+          "accuracy_when_answered": 0.8405,
+          "precision_likely_fake": 0.7021,
+          "recall_likely_fake": 0.489
+        },
+        {
+          "threshold": 0.6,
+          "answered": 0.9212,
+          "accuracy_when_answered": 0.8671,
+          "precision_likely_fake": 0.7617,
+          "recall_likely_fake": 0.41
+        },
+        {
+          "threshold": 0.7,
+          "answered": 0.83,
+          "accuracy_when_answered": 0.895,
+          "precision_likely_fake": 0.8325,
+          "recall_likely_fake": 0.3214
+        },
+        {
+          "threshold": 0.8,
+          "answered": 0.7009,
+          "accuracy_when_answered": 0.9221,
+          "precision_likely_fake": 0.8811,
+          "recall_likely_fake": 0.2133
+        },
+        {
+          "threshold": 0.9,
+          "answered": 0.4718,
+          "accuracy_when_answered": 0.948,
+          "precision_likely_fake": 0.9198,
+          "recall_likely_fake": 0.0864
+        }
+      ]
+    },
+    "politifact": {
+      "n": 921,
+      "fake_share": 0.4571,
+      "majority_baseline": 0.5429,
+      "accuracy": 0.7904,
+      "balanced_accuracy": 0.777,
+      "f1_fake": 0.7301,
+      "roc_auc": 0.8967,
+      "brier": 0.1439,
+      "calibration_error": 0.0986,
+      "abstention": [
+        {
+          "threshold": 0.5,
+          "answered": 1.0,
+          "accuracy_when_answered": 0.7904,
+          "precision_likely_fake": 0.8878,
+          "recall_likely_fake": 0.62
+        },
+        {
+          "threshold": 0.6,
+          "answered": 0.9229,
+          "accuracy_when_answered": 0.8165,
+          "precision_likely_fake": 0.9115,
+          "recall_likely_fake": 0.5629
+        },
+        {
+          "threshold": 0.7,
+          "answered": 0.8208,
+          "accuracy_when_answered": 0.8479,
+          "precision_likely_fake": 0.9318,
+          "recall_likely_fake": 0.4869
+        },
+        {
+          "threshold": 0.8,
+          "answered": 0.6504,
+          "accuracy_when_answered": 0.8932,
+          "precision_likely_fake": 0.9632,
+          "recall_likely_fake": 0.3729
+        },
+        {
+          "threshold": 0.9,
+          "answered": 0.38,
+          "accuracy_when_answered": 0.9286,
+          "precision_likely_fake": 0.9853,
+          "recall_likely_fake": 0.1591
+        }
+      ]
+    },
+    "name_swap": {
+      "headlines_with_names": 15244,
+      "answers_changed": 0.0502,
+      "mean_change": 0.0441,
+      "roc_auc_before": 0.8501,
+      "roc_auc_after": 0.8187
+    }
+  },
+  "combined_calibration": {
+    "slope": 1.2424065907518091,
+    "intercept": 0.33043439254035073
+  },
+  "eight_bit_check": {
+    "headlines": 1183,
+    "roc_auc_full": 0.8736,
+    "roc_auc_8bit": 0.8699,
+    "same_side_of_half": 0.9831
+  }
+}

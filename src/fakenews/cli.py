@@ -10,6 +10,7 @@ from pathlib import Path
 import sklearn
 
 from . import __version__
+from .combined import load_model
 from .data import download_fakenewsnet, load_fakenewsnet, load_isot
 from .evaluate import run_all
 from .model import HeadlineModel
@@ -53,7 +54,7 @@ def main(argv: list[str] | None = None) -> None:
         model = HeadlineModel.train(df["title"], df["label"], df["publisher"], metadata=metadata)
         print(model.save(args.models))
     elif args.command == "predict":
-        result = HeadlineModel.load(args.models).predict(args.headline)
+        result = load_model(args.models).predict(args.headline)
         print(json.dumps(result.__dict__, indent=2))
     else:
         import uvicorn

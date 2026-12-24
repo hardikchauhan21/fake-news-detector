@@ -1,4 +1,4 @@
-"""Draw docs/results.png from reports/metrics.json."""
+"""Draw docs/results.png from the two reports."""
 
 import json
 from pathlib import Path
@@ -9,15 +9,17 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
 r = json.loads(Path("reports/metrics.json").read_text())
+neural = json.loads(Path("reports/neural.json").read_text())
 rows = [
     ("Original test: random split of ISOT articles", r["isot_audit"]["original_random_split"]),
     ("ISOT headlines, random folds", r["isot_headline_model"]["on_isot_random_folds"]),
     ("Same headline model on PolitiFact", r["isot_headline_model"]["transfer"]["politifact"]),
     ("Same headline model on GossipCop", r["isot_headline_model"]["transfer"]["gossipcop"]),
-    ("New model, publishers it never saw", r["publisher_held_out"]["all"]),
+    ("Version 2: word counts, unseen publishers", r["publisher_held_out"]["all"]),
+    ("Version 3: with a language model, unseen publishers", neural["combined"]["all"]),
 ]
-colors = ["#a9a79f", "#a9a79f", "#b3402a", "#b3402a", "#2b4c7e"]
-fig, ax = plt.subplots(figsize=(9, 3.6))
+colors = ["#a9a79f", "#a9a79f", "#b3402a", "#b3402a", "#8fa6c8", "#2b4c7e"]
+fig, ax = plt.subplots(figsize=(9, 4))
 values = [m["roc_auc"] for _, m in rows]
 ax.barh([name for name, _ in rows], values, color=colors, height=0.62)
 for i, v in enumerate(values):

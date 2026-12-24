@@ -64,7 +64,7 @@ document.getElementById("form").addEventListener("submit", async (event) => {
         track.title = `${fake ? "Towards fake" : "Towards real"}: ${Math.abs(x.effect).toFixed(2)}`;
         track.append(bar); row.append(el("span", x.term), track); box.append(row);
       });
-      box.append(el("small", "Bars to the right push towards fake, bars to the left towards real."));
+      box.append(el("small", "Each bar shows how the score changes when that word is left out. Right means the word pushes towards fake."));
     }
   } catch (err) { box.replaceChildren(el("p", err instanceof TypeError ? "Cannot reach the server." : err.message)); }
   finally { go.disabled = false; }

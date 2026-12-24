@@ -16,7 +16,7 @@ from pydantic import BaseModel, StringConstraints
 from pydantic import Field as PydanticField
 
 from . import __version__
-from .model import HeadlineModel
+from .combined import load_model
 
 MAX_CHARS = 500
 MAX_BATCH = 100
@@ -59,7 +59,7 @@ def create_app(model_dir: Path | str = "models") -> FastAPI:
 
     @asynccontextmanager
     async def lifespan(app: FastAPI):
-        app.state.model = HeadlineModel.load(Path(model_dir))
+        app.state.model = load_model(Path(model_dir))
         yield
 
     app = FastAPI(title="Fake News Detector", version=__version__, lifespan=lifespan)
