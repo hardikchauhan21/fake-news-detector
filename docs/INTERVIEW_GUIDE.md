@@ -65,4 +65,4 @@ More political headlines, since there are only 921 to test on. Then add monitori
 - Found that a 99%-accurate fake news model relied on source leakage: a one-word rule matched it, and a headline model trained on the same data fell to 0.46 ROC-AUC on another fact-checker's headlines.
 - Rebuilt it on 21.6K fact-checked headlines with publisher-held-out validation (2,269 publishers), then combined a fine-tuned DistilRoBERTa with word counts: 0.88 ROC-AUC, and accuracy on political headlines up from 66% to 79%.
 - Built a counterfactual test for name bias; training with swapped names cut the language model's flipped answers to 6.7%, against 16.3% for the word-count model.
-- Served it with FastAPI, 8-bit ONNX, Docker, Prometheus metrics, CI and 43 automated tests.
+- Served it with FastAPI, 8-bit ONNX, Docker, Prometheus metrics, CI and 44 automated tests.

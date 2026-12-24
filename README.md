@@ -128,6 +128,6 @@ For the explanation, the app leaves out one word at a time and shows how much th
 | `src/fakenews/combined.py` | The served model: both models averaged |
 | `src/fakenews/evaluate.py` | The dataset audit and every evaluation protocol |
 | `src/fakenews/service.py` | FastAPI service |
-| `tests/` | 43 tests on synthetic data, no download needed |
+| `tests/` | 44 tests on synthetic data, no download needed |
 | `docs/INTERVIEW_GUIDE.md` | How to explain the project |
 | `legacy/` | The first version, kept for comparison |

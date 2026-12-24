@@ -38,6 +38,9 @@ fakenews = ["web/*.html", "data_files/*.txt"]
 testpaths = ["tests"]
 addopts = "-q"
 
+[tool.coverage.run]
+omit = ["*/neural.py"]  # training only; needs PyTorch
+
 [tool.ruff]
 extend-exclude = ["legacy"]
 line-length = 100

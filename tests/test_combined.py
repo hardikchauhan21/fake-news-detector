@@ -1,4 +1,5 @@
 import json
+from pathlib import Path
 
 import numpy as np
 import pytest
@@ -48,3 +49,12 @@ def test_changed_language_model_file_is_refused(tmp_path):
     (tmp_path / "neural.json").write_text(json.dumps({"sha256": {"headline.int8.onnx": "0"}}))
     with pytest.raises(ValueError, match="does not match"):
         NeuralScorer(tmp_path)
+
+
+def test_shipped_model_reads_headlines_in_any_batch():
+    shipped = load_model(Path(__file__).parents[1] / "models")
+    headlines = ["Senate passes budget bill after late night vote", "Kim secretly divorces"]
+    together = shipped.log_odds(headlines)
+    alone = [shipped.log_odds([h])[0] for h in headlines]
+    assert together == pytest.approx(alone, abs=0.2)  # 8-bit rounding depends on the batch
+    assert shipped.predict(headlines[0]).label == "likely_real"
