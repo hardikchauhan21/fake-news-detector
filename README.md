@@ -189,3 +189,7 @@ This repository contains my code and the trained models. The work it builds on:
 ## License
 
 The code is under the [MIT license](LICENSE). The fact-check archive keeps its own terms (CC BY-NC 4.0). The trained models in `models/` learned from third-party data, so use them for research and learning only.
+
+## Credits
+
+Built by [Hardik Chauhan](https://github.com/hardikchauhan21), with help from Claude (Anthropic).
