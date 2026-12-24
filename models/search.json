@@ -1,0 +1,26 @@
+{
+  "meaning_weight": 0.7,
+  "candidates": 20,
+  "query_prefix": "Represent this sentence for searching relevant passages: ",
+  "threshold": 0.6447707748975859,
+  "slope": 0.7567651955687008,
+  "intercept": -1.4828510678378481,
+  "fact_checks": 37264,
+  "newest": "2026-12-22",
+  "left_out": {
+    "unknown publisher": 42574,
+    "not English": 24267,
+    "claim too short or long": 3386,
+    "repeated": 118
+  },
+  "sha256": {
+    "embedder": {
+      "embedder.onnx": "2a3a52abaee31dea5ffd39dde77effa03f53991e515e7461429103e5bb1f2c65",
+      "embedder.tokenizer.json": "f17212c38517cfedc9306b57eeffbaf58c4976fcb42e5a87b405f36a7b9a9eb2"
+    },
+    "judge": {
+      "judge.onnx": "f08a796dedf2ef27925d25fa7a4f9f97052898ac4ad2793a04b8007a3906a313",
+      "judge.tokenizer.json": "f17212c38517cfedc9306b57eeffbaf58c4976fcb42e5a87b405f36a7b9a9eb2"
+    }
+  }
+}

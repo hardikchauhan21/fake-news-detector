@@ -26,24 +26,39 @@
   .track::before { content:""; position:absolute; left:50%; top:-2px; bottom:-2px; border-left:1px solid var(--line); }
   .track i { position:absolute; top:0; bottom:0; }
   small { color:var(--mute); }
+  article { border-left:3px solid var(--line); padding:2px 0 2px 14px; margin:12px 0; }
+  article.false, article.misleading { border-color:var(--fake); }
+  article.true { border-color:var(--real); }
+  article strong, article a, article small { display:block; overflow-wrap:anywhere; }
+  a { color:var(--accent); }
+  hr { border:0; border-top:1px solid var(--line); margin:20px 0; }
 </style>
 </head>
 <body>
 <main>
   <h1>Fake News Detector</h1>
-  <p>Paste a headline to see whether its wording resembles headlines that fact-checkers rated fake.</p>
+  <p>Paste a headline or claim. The page looks for a published fact check of it, and shows whether the wording resembles known fakes.</p>
   <form id="form">
     <label for="headline">Headline</label>
     <textarea id="headline" maxlength="500" required></textarea>
     <button id="go">Check headline</button>
   </form>
   <section id="result" aria-live="polite" hidden></section>
-  <small>This tool looks at wording only. It cannot tell you whether a claim is true.</small>
+  <small>If no fact check is found, that does not make a claim true. The wording score looks at style only.</small>
 </main>
 <script>
-const names = { likely_fake: "Reads like a fake", likely_real: "Reads like real news", uncertain: "Not sure" };
+const names = { likely_fake: "Wording: reads like a fake", likely_real: "Wording: reads like real news", uncertain: "Wording: not sure" };
 const box = document.getElementById("result"), go = document.getElementById("go");
 const el = (tag, text) => { const n = document.createElement(tag); if (text) n.textContent = text; return n; };
+function factChecks(found) {
+  if (!found.length) return [el("h2", "No fact check found"), el("small", "None of the fact checks in the archive is about this claim.")];
+  return [el("h2", "Similar claims that were fact-checked"), el("small", "Read them before you decide. They may cover a slightly different claim."), ...found.map(f => {
+    const card = el("article"), link = el("a", "Read the fact check");
+    card.className = f.verdict; link.href = f.url; link.rel = "noopener noreferrer"; link.target = "_blank";
+    card.append(el("strong", `${f.publisher}: ${f.rating || "no rating given"}`), el("span", f.claim), el("small", f.date), link);
+    return card;
+  })];
+}
 document.getElementById("form").addEventListener("submit", async (event) => {
   event.preventDefault();
   go.disabled = true; box.hidden = false; box.replaceChildren(el("p", "Checking…"));
@@ -52,7 +67,8 @@ document.getElementById("form").addEventListener("submit", async (event) => {
       body: JSON.stringify({ headline: document.getElementById("headline").value }) });
     if (!res.ok) throw new Error(res.status === 422 ? "Enter a headline of 1 to 500 characters." : `The server returned error ${res.status}.`);
     const d = await res.json();
-    box.replaceChildren(el("h2", names[d.label]), el("small", `Estimated chance of being fake: ${Math.round(d.fake_probability * 100)}%`));
+    box.replaceChildren(...factChecks(d.fact_checks));
+    box.append(el("hr"), el("h2", names[d.label]), el("small", `Estimated chance of being fake: ${Math.round(d.fake_probability * 100)}%`));
     d.warnings.forEach(w => box.append(el("p", w)));
     if (d.explanation.length) {
       box.append(el("h3", "Words that mattered most"));

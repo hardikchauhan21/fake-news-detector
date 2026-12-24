@@ -1,0 +1,80 @@
+{
+  "claims": 14231,
+  "dev": {
+    "tweets": 199,
+    "words (BM25)": {
+      "map_at_5": 0.7698,
+      "first_is_right": 0.7236,
+      "in_top_20": 0.8894
+    },
+    "words + meaning": {
+      "map_at_5": 0.8973,
+      "first_is_right": 0.8794,
+      "in_top_20": 0.9648
+    },
+    "words + meaning + judge": {
+      "map_at_5": 0.9481,
+      "first_is_right": 0.9347,
+      "in_top_20": 0.9648
+    },
+    "at_the_threshold": {
+      "right_fact_check_shown_first": 0.7739,
+      "wrong_fact_check_shown_first": 0.005,
+      "nothing_shown": 0.2211,
+      "something_shown_when_there_is_no_fact_check": 0.0352
+    }
+  },
+  "devtest": {
+    "tweets": 202,
+    "words (BM25)": {
+      "map_at_5": 0.7521,
+      "first_is_right": 0.7079,
+      "in_top_20": 0.8911
+    },
+    "words + meaning": {
+      "map_at_5": 0.9066,
+      "first_is_right": 0.8762,
+      "in_top_20": 0.9802
+    },
+    "words + meaning + judge": {
+      "map_at_5": 0.9089,
+      "first_is_right": 0.8713,
+      "in_top_20": 0.9802
+    },
+    "at_the_threshold": {
+      "right_fact_check_shown_first": 0.6436,
+      "wrong_fact_check_shown_first": 0.0347,
+      "nothing_shown": 0.3218,
+      "something_shown_when_there_is_no_fact_check": 0.0693
+    }
+  },
+  "test": {
+    "tweets": 209,
+    "words (BM25)": {
+      "map_at_5": 0.7837,
+      "first_is_right": 0.7273,
+      "in_top_20": 0.8852
+    },
+    "words + meaning": {
+      "map_at_5": 0.8939,
+      "first_is_right": 0.866,
+      "in_top_20": 0.9617
+    },
+    "words + meaning + judge": {
+      "map_at_5": 0.9095,
+      "first_is_right": 0.8756,
+      "in_top_20": 0.9617
+    },
+    "at_the_threshold": {
+      "right_fact_check_shown_first": 0.6459,
+      "wrong_fact_check_shown_first": 0.0239,
+      "nothing_shown": 0.3301,
+      "something_shown_when_there_is_no_fact_check": 0.0478
+    }
+  },
+  "settings": {
+    "threshold": 0.6447707748975859,
+    "slope": 0.7567651955687008,
+    "intercept": -1.4828510678378481
+  }
+}

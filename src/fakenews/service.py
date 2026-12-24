@@ -17,13 +17,17 @@ from pydantic import Field as PydanticField
 
 from . import __version__
 from .combined import load_model
+from .search import load_search
 
 MAX_CHARS = 500
 MAX_BATCH = 100
 Headline = Annotated[
     str, StringConstraints(strip_whitespace=True, min_length=1, max_length=MAX_CHARS)
 ]
-NOTICE = "Based only on wording typical of fact-checked fakes. Does not check if a claim is true."
+NOTICE = (
+    "The label is based only on wording. fact_checks lists published fact checks of the same "
+    "claim, if one was found. An empty list does not mean the claim is true."
+)
 
 
 class PredictRequest(BaseModel):
@@ -39,7 +43,18 @@ class WordEffect(BaseModel):
     effect: float = PydanticField(description="Log-odds. Positive pushes towards fake.")
 
 
+class FactCheck(BaseModel):
+    claim: str
+    rating: str = PydanticField(description="In the fact-checker's own words.")
+    verdict: str = PydanticField(description="false, misleading, true or other")
+    publisher: str
+    url: str
+    date: str
+    same_claim: float = PydanticField(description="Chance that this is the same claim.")
+
+
 class PredictResponse(BaseModel):
+    fact_checks: list[FactCheck]
     label: str
     fake_probability: float
     explanation: list[WordEffect]
@@ -53,6 +68,9 @@ def create_app(model_dir: Path | str = "models") -> FastAPI:
     predictions = Counter(
         "fakenews_predictions_total", "Predictions by label", ["label"], registry=registry
     )
+    searches = Counter(
+        "fakenews_searches_total", "Fact-check searches", ["found"], registry=registry
+    )
     latency = Histogram(
         "fakenews_request_seconds", "Request time", ["path", "status"], registry=registry
     )
@@ -60,10 +78,11 @@ def create_app(model_dir: Path | str = "models") -> FastAPI:
     @asynccontextmanager
     async def lifespan(app: FastAPI):
         app.state.model = load_model(Path(model_dir))
+        app.state.search = load_search(Path(model_dir))
         yield
 
     app = FastAPI(title="Fake News Detector", version=__version__, lifespan=lifespan)
-    app.state.model = None
+    app.state.model = app.state.search = None
 
     @app.middleware("http")
     async def record_latency(request: Request, call_next):
@@ -74,6 +93,13 @@ def create_app(model_dir: Path | str = "models") -> FastAPI:
         latency.labels(path, str(response.status_code)).observe(time.perf_counter() - start)
         return response
 
+    def find_fact_checks(text: str) -> list[FactCheck]:
+        if app.state.search is None:
+            return []
+        found = app.state.search(text)
+        searches.labels(str(bool(found)).lower()).inc()
+        return [FactCheck(**m.__dict__) for m in found]
+
     def predict_one(text: str) -> PredictResponse:
         model = app.state.model
         if model is None:
@@ -81,6 +107,7 @@ def create_app(model_dir: Path | str = "models") -> FastAPI:
         result = model.predict(text)
         predictions.labels(result.label).inc()
         return PredictResponse(
+            fact_checks=find_fact_checks(text),
             label=result.label,
             fake_probability=round(result.fake_probability, 4),
             explanation=[WordEffect(term=t, effect=round(e, 4)) for t, e in result.contributions],
@@ -106,7 +133,12 @@ def create_app(model_dir: Path | str = "models") -> FastAPI:
         if model is None:
             response.status_code = 503
             return {"status": "loading"}
-        return {"status": "ready", "model": model.metadata, "threshold": model.threshold}
+        return {
+            "status": "ready",
+            "model": model.metadata,
+            "threshold": model.threshold,
+            "fact_checks": len(app.state.search.archive) if app.state.search else 0,
+        }
 
     @app.get("/metrics")
     def metrics() -> Response:

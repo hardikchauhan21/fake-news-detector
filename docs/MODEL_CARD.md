@@ -1,6 +1,6 @@
 # Model card
 
-**Model:** the average of two models, with Platt calibration. One is TF-IDF (words and word pairs) with logistic regression. The other is DistilRoBERTa, fine-tuned and stored as 8-bit ONNX. Version 3.0.0.
+**Model:** the average of two models, with Platt calibration. One is TF-IDF (words and word pairs) with logistic regression. The other is DistilRoBERTa, fine-tuned and stored as 8-bit ONNX. Version 4.0.0.
 
 **Intended use:** teaching, demos, and ranking headlines for a human fact-checker to read first.
 
@@ -23,6 +23,8 @@ The calibration for each headline was fitted on other publishers.
 - Probabilities assume about 24% of headlines are fake. Where fakes are rarer, "likely fake" will be wrong more often.
 - Names matter more than they should. Swapping the people in a headline for others flips 12.3% of answers.
 - Someone who knows the model can avoid the words it looks for.
+
+**Fact-check search:** bge-small-en-v1.5 (unchanged) and ms-marco-MiniLM-L6-v2 (fine-tuned on 999 CheckThat! 2022 tweets), both as 8-bit ONNX. The archive holds 37,264 English claims from the Data Commons ClaimReview feed. Ratings are quoted in the fact-checker's words. The short verdict (false, misleading, true, other) comes from simple rules and is only used for color. It can be wrong for unusual wording.
 
 **Decision not to use ISOT:** adding its headlines to the word-count model lowered ROC-AUC on unseen publishers from 0.858 to 0.798.
 

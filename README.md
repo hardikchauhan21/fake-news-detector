@@ -1,10 +1,38 @@
 # Fake News Detector
 
-Scores a news headline by how much its wording resembles headlines that fact-checkers rated fake, and shows which words drove the score. It says "uncertain" when it isn't confident.
+Paste a headline or claim, and it does two things:
+
+1. **Looks for a published fact check** of the same claim among 37,264 from 41 fact-checkers, such as PolitiFact, FACTLY and BBC, and links to it.
+2. **Scores the wording** by how much it resembles headlines that fact-checkers rated fake, and shows which words drove the score. It says "uncertain" when it isn't confident.
 
 The first version of this project reported 99% accuracy. This version shows why that number was misleading, replaces the model, and measures it on news outlets it has never seen.
 
 ![Performance falls from 1.00 in the original test to 0.46 on GossipCop headlines; version 3 reaches 0.88 on unseen publishers](docs/results.png)
+
+## New in version 4: has this already been fact-checked?
+
+Versions 1 to 3 judged only the wording, so a calmly written lie could pass. Version 4 searches for evidence. The hard part is not finding similar text. It is knowing when two texts make *the same claim*, and staying silent when they don't.
+
+I measured it on a public benchmark, [CheckThat! 2022 Task 2A](https://gitlab.com/checkthat_lab/clef2022-checkthat-lab/clef2022-checkthat-lab): 209 test tweets and 14,231 verified claims. All settings came from other tweets, and the test tweets were scored once.
+
+| Search | Right fact check comes first | MAP@5 |
+| --- | --- | --- |
+| Shared words (BM25) | 73% | 0.784 |
+| Shared words + meaning (embeddings) | 87% | 0.894 |
+| **Both, then a trained "same claim" model** | **88%** | **0.910** |
+
+For scale: the best system in the competition reached [0.956, and the organisers' keyword baseline 0.818](https://ceur-ws.org/Vol-3180/paper-40.pdf). Mine searches the claim text only, without article titles, because that is all the app's archive has.
+
+The trained model adds little to the ranking. Its real job is deciding when to say nothing:
+
+| With the threshold used in the app | Test tweets |
+| --- | --- |
+| Shows the right fact check first | 65% |
+| Shows a wrong one first | 2% |
+| Shows nothing, although one exists | 33% |
+| Shows something after the right one was removed from the archive | 5% |
+
+On 120 real headlines from FakeNewsNet, it showed a fact check for one.
 
 ## What went wrong with 99%
 
@@ -21,7 +49,7 @@ The Kaggle dataset (ISOT) takes every real article from Reuters and every fake o
 
 Cleaning the text did not fix it. The model had learned how Reuters writes, not what fake news looks like.
 
-## Results
+## Results of the wording score
 
 Trained on 21,588 fact-checked headlines from [FakeNewsNet](https://github.com/KaiDMML/FakeNewsNet). Tested with 5-fold cross-validation in which **no publisher appears in both training and test**, on the 21,260 headlines whose publisher is known (2,269 publishers).
 
@@ -58,11 +86,15 @@ Hiding names from the word counts nearly removes the bias, but ROC-AUC drops fro
 
 Storing the language model in 8 bits costs 0.004 ROC-AUC on held-out publishers (0.870 against 0.874).
 
-All numbers come from [`reports/metrics.json`](reports/metrics.json) and [`reports/neural.json`](reports/neural.json).
+All numbers come from [`reports/metrics.json`](reports/metrics.json), [`reports/neural.json`](reports/neural.json) and [`reports/search.json`](reports/search.json).
 
 ## Limits
 
-- It judges wording, not truth. A calmly written lie can pass.
+- "No fact check found" does not mean a claim is true. Most claims were never checked.
+- The search can confuse a topic with a claim. For the true sentence "India won the T20 World Cup in 2024" it shows three fact checks about other cricket claims. That is why the page shows the matched claim and never turns it into a verdict of its own.
+- It was measured on English tweets matched to Snopes-style claims, not on the app's own archive.
+- The archive is a copy from 24 December 2026. `scripts/build_search.py archive` renews it.
+- The wording score judges style, not truth.
 - 96% of the test headlines are celebrity news. Political headlines are better than before but still weaker, and their probabilities are off by about 11 points on average.
 - Changing only the names still flips 1 in 8 answers.
 - The headlines are in English and mostly from before 2019.
@@ -100,13 +132,17 @@ python scripts/train_neural.py test --base DIR    # 35 minutes on 4 CPU cores
 python scripts/train_neural.py final --base DIR   # 8 minutes; exports the 8-bit model
 ```
 
-![The web page, showing a verdict and the words behind it](docs/screenshot.png)
+The search models and the archive are included. To make them again, see `python scripts/build_search.py --help`.
+
+The example below shows why version 4 was needed. The claim is false, but it is written like real news, so the wording score alone would have waved it through.
+
+![The web page, showing fact checks, a wording score and the words behind it](docs/screenshot.png)
 
 ## API
 
 | Endpoint | Purpose |
 | --- | --- |
-| `POST /v1/predict` | Score one headline: `{"headline": "..."}` |
+| `POST /v1/predict` | Fact checks and wording score for one headline: `{"headline": "..."}` |
 | `POST /v1/predict/batch` | Score up to 100 headlines |
 | `GET /health`, `GET /ready` | Is the process alive; is the model loaded |
 | `GET /metrics` | Prometheus counters and latency |
@@ -118,6 +154,13 @@ headline ─► remove source clues ─┬─► TF-IDF + logistic regression �
                                  └─► DistilRoBERTa (8-bit ONNX) ───┘
 ```
 
+```
+claim ─┬─► BM25 (shared words) ──────────┬─► best 20 ─► "same claim" cross-encoder ─► threshold ─► up to 3 links, or none
+       └─► bge-small (shared meaning) ───┘
+```
+
+Anyone can add the ClaimReview tags that feed the archive, and spammers do. So only publishers on [a short list](src/fakenews/data_files/publishers.json) are kept. 42,574 entries from others were dropped, many of them good sources in other languages.
+
 For the explanation, the app leaves out one word at a time and shows how much the score changes. Serving needs no PyTorch.
 
 | Path | Purpose |
@@ -127,7 +170,9 @@ For the explanation, the app leaves out one word at a time and shows how much th
 | `src/fakenews/neural.py`, `names.py` | Training the language model, and finding and swapping names |
 | `src/fakenews/combined.py` | The served model: both models averaged |
 | `src/fakenews/evaluate.py` | The dataset audit and every evaluation protocol |
+| `src/fakenews/search.py`, `archive.py` | Finding fact checks, and building the archive |
+| `scripts/build_search.py` | Training and testing the search |
 | `src/fakenews/service.py` | FastAPI service |
-| `tests/` | 44 tests on synthetic data, no download needed |
+| `tests/` | 64 tests on synthetic data, no download needed |
 | `docs/INTERVIEW_GUIDE.md` | How to explain the project |
 | `legacy/` | The first version, kept for comparison |

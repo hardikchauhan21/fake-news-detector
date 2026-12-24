@@ -4,12 +4,13 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "fakenews"
-version = "3.0.0"
+version = "4.0.0"
 description = "Headline credibility classifier with a leakage audit and publisher-held-out evaluation"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
   "numpy>=1.26,<3",
+  "scipy>=1.12,<2",
   "pandas>=2.1,<4",
   "scikit-learn>=1.4,<2",
   "joblib>=1.3",
@@ -32,7 +33,7 @@ fakenews = "fakenews.cli:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-fakenews = ["web/*.html", "data_files/*.txt"]
+fakenews = ["web/*.html", "data_files/*.txt", "data_files/*.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

@@ -14,6 +14,7 @@ from .combined import load_model
 from .data import download_fakenewsnet, load_fakenewsnet, load_isot
 from .evaluate import run_all
 from .model import HeadlineModel
+from .search import load_search
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -55,7 +56,9 @@ def main(argv: list[str] | None = None) -> None:
         print(model.save(args.models))
     elif args.command == "predict":
         result = load_model(args.models).predict(args.headline)
-        print(json.dumps(result.__dict__, indent=2))
+        search = load_search(args.models)
+        found = [m.__dict__ for m in search(args.headline)] if search else []
+        print(json.dumps({**result.__dict__, "fact_checks": found}, indent=2, ensure_ascii=False))
     else:
         import uvicorn
 
